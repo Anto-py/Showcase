@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Design System Rétrofuturisme Organique — Palette, typographie et composants d'Antonin Bareau.">
+  <meta name="theme-color" content="#127676">
+  <title>Retro Design System — Showcase</title>
+  <link rel="stylesheet" href="retro-design-system.css">
+  <style>
+    /* Fond Art Nouveau du body */
+    body {
+      background-color: var(--retro-ink);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M0,60 Q30,0 60,60 Q90,120 120,60' fill='none' stroke='%23127676' stroke-width='1' opacity='0.06'/%3E%3Cpath d='M0,30 Q30,90 60,30 Q90,-30 120,30' fill='none' stroke='%23127676' stroke-width='1' opacity='0.04'/%3E%3Cpath d='M60,0 Q120,30 60,60 Q0,90 60,120' fill='none' stroke='%23E3A535' stroke-width='0.8' opacity='0.03'/%3E%3Ccircle cx='0' cy='0' r='3' fill='%23127676' opacity='0.05'/%3E%3Ccircle cx='60' cy='60' r='2' fill='%23127676' opacity='0.05'/%3E%3Ccircle cx='120' cy='120' r='3' fill='%23127676' opacity='0.05'/%3E%3C/svg%3E");
+    }
+
+    /* ── Showcase layout ── */
+    .showcase-nav {
+      margin-top: calc(-1 * var(--space-lg));
+      margin-left: calc(-1 * var(--space-lg));
+      margin-right: calc(-1 * var(--space-lg));
+      margin-bottom: var(--space-xl);
+      background: rgba(242,239,230,0.95);
+    }
+    @media (min-width: 640px) {
+      .showcase-nav {
+        margin-top: calc(-1 * var(--space-xl));
+        margin-left: calc(-1 * var(--space-xl));
+        margin-right: calc(-1 * var(--space-xl));
+      }
+    }
+    @media (min-width: 1024px) {
+      .showcase-nav {
+        margin-top: calc(-1 * var(--space-2xl));
+        margin-left: calc(-1 * var(--space-2xl));
+        margin-right: calc(-1 * var(--space-2xl));
+        margin-bottom: var(--space-2xl);
+      }
+    }
+
+    .showcase-hero { border-radius: var(--radius-card); margin-bottom: var(--space-2xl); }
+    .hero-subtitle { margin-top: var(--space-lg); color: rgba(242,239,230,0.7); max-width: 500px; }
+
+    .showcase-stack { display: flex; flex-direction: column; gap: var(--space-md); }
+    .showcase-row-center { align-items: center; }
+    .showcase-table-wrap { overflow-x: auto; }
+    .showcase-input-wrap { max-width: 400px; }
+
+    /* Footer bleed dans le page-frame */
+    .page-frame > .retro-footer {
+      margin: 0 calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg));
+    }
+    @media (min-width: 640px) {
+      .page-frame > .retro-footer { margin: 0 calc(-1 * var(--space-xl)) calc(-1 * var(--space-xl)); }
+    }
+    @media (min-width: 1024px) {
+      .page-frame > .retro-footer { margin: 0 calc(-1 * var(--space-2xl)) calc(-1 * var(--space-2xl)); }
+    }
+
+    /* ── Sections ── */
+    .showcase-section { margin-bottom: var(--space-2xl); }
+    .showcase-section-title {
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--retro-jaune);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid rgba(227,165,53,0.3);
+    }
+    .showcase-row { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: flex-start; }
+
+    /* ── Swatches ── */
+    .swatch { display: flex; flex-direction: column; gap: var(--space-xs); min-width: 100px; }
+    .swatch-block {
+      width: 100px;
+      height: 64px;
+      border-radius: 8px 2px 8px 2px;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+    .swatch-name { font-family: var(--font-heading); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--retro-paper); }
+    .swatch-hex  { font-family: var(--font-body); font-size: 0.7rem; color: rgba(242,239,230,0.5); }
+
+    .swatch-block-teal   { background: var(--retro-teal); }
+    .swatch-block-orange { background: var(--retro-orange); }
+    .swatch-block-jaune  { background: var(--retro-jaune); }
+    .swatch-block-ink    { background: var(--retro-ink); border-color: rgba(255,255,255,0.2); }
+    .swatch-block-paper  { background: var(--retro-paper); border-color: rgba(0,0,0,0.15); }
+
+    /* ── Type specimens ── */
+    .type-specimen {
+      border: 1px solid rgba(18,118,118,0.2);
+      border-radius: var(--radius-card-sm);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .specimen-paper { background: var(--retro-paper); }
+    .type-meta {
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--retro-teal);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* ── Card content helpers ── */
+    .card-label    { display: block; margin-bottom: var(--space-sm); }
+    .card-label-xs { display: block; margin-bottom: var(--space-xs); }
+    .card-text-sm  { font-size: 0.9rem; }
+    .card-text-xs  { font-size: 0.85rem; }
+
+    /* SVG ornement */
+    .floral-svg { width: 55px; height: 55px; }
+  </style>
+</head>
+<body>
+
+  <div class="page-frame">
+
+    <!-- Ornements de coin -->
+    <svg class="corner-flourish top-left floral-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <path d="M5,95 Q5,5 95,5 Q70,5 55,20 C40,35 45,55 30,65 Q15,75 5,95 Z" opacity="0.3"/>
+      <path d="M10,90 Q10,25 75,10" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="75" cy="10" r="6"/><circle cx="55" cy="22" r="4"/><circle cx="38" cy="38" r="3"/>
+      <path d="M20,80 Q25,60 40,55 Q55,50 50,35" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="20" cy="80" r="5"/>
+      <path d="M60,30 Q70,20 80,25 Q75,35 60,30 Z"/>
+    </svg>
+    <svg class="corner-flourish top-right floral-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <path d="M5,95 Q5,5 95,5 Q70,5 55,20 C40,35 45,55 30,65 Q15,75 5,95 Z" opacity="0.3"/>
+      <path d="M10,90 Q10,25 75,10" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="75" cy="10" r="6"/><circle cx="55" cy="22" r="4"/><circle cx="38" cy="38" r="3"/>
+      <path d="M20,80 Q25,60 40,55 Q55,50 50,35" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="20" cy="80" r="5"/>
+      <path d="M60,30 Q70,20 80,25 Q75,35 60,30 Z"/>
+    </svg>
+    <svg class="corner-flourish bottom-left floral-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <path d="M5,95 Q5,5 95,5 Q70,5 55,20 C40,35 45,55 30,65 Q15,75 5,95 Z" opacity="0.3"/>
+      <path d="M10,90 Q10,25 75,10" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="75" cy="10" r="6"/><circle cx="55" cy="22" r="4"/><circle cx="38" cy="38" r="3"/>
+      <path d="M20,80 Q25,60 40,55 Q55,50 50,35" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="20" cy="80" r="5"/>
+      <path d="M60,30 Q70,20 80,25 Q75,35 60,30 Z"/>
+    </svg>
+    <svg class="corner-flourish bottom-right floral-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <path d="M5,95 Q5,5 95,5 Q70,5 55,20 C40,35 45,55 30,65 Q15,75 5,95 Z" opacity="0.3"/>
+      <path d="M10,90 Q10,25 75,10" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="75" cy="10" r="6"/><circle cx="55" cy="22" r="4"/><circle cx="38" cy="38" r="3"/>
+      <path d="M20,80 Q25,60 40,55 Q55,50 50,35" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="20" cy="80" r="5"/>
+      <path d="M60,30 Q70,20 80,25 Q75,35 60,30 Z"/>
+    </svg>
+
+    <!-- Navigation -->
+    <nav class="retro-nav showcase-nav">
+      <div class="retro-nav-logo">Retro DS</div>
+      <ul class="retro-nav-links">
+        <li><a href="#couleurs">Couleurs</a></li>
+        <li><a href="#typo">Typo</a></li>
+        <li><a href="#composants">Composants</a></li>
+      </ul>
+      <button class="retro-nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Hero -->
+    <div class="retro-hero showcase-hero">
+      <div class="eyebrow">Design System v1.0</div>
+      <h1>Rétro<span class="accent">futurisme</span><br>Organique</h1>
+      <p class="hero-subtitle">Art Nouveau × Pop Art × Escher — Visionnaire · Explorateur · Passeur</p>
+    </div>
+
+    <!-- ── COULEURS ── -->
+    <section id="couleurs" class="showcase-section">
+      <div class="showcase-section-title">❧ Palette</div>
+      <div class="showcase-row">
+        <div class="swatch">
+          <div class="swatch-block swatch-block-teal"></div>
+          <div class="swatch-name">Teal</div>
+          <div class="swatch-hex">#127676</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block swatch-block-orange"></div>
+          <div class="swatch-name">Orange</div>
+          <div class="swatch-hex">#E4632E</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block swatch-block-jaune"></div>
+          <div class="swatch-name">Jaune</div>
+          <div class="swatch-hex">#E3A535</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block swatch-block-ink"></div>
+          <div class="swatch-name">Ink</div>
+          <div class="swatch-hex">#0D1617</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-block swatch-block-paper"></div>
+          <div class="swatch-name">Paper</div>
+          <div class="swatch-hex">#F2EFE6</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="retro-separator">✿</div>
+
+    <!-- ── TYPOGRAPHIE ── -->
+    <section id="typo" class="showcase-section">
+      <div class="showcase-section-title">❧ Typographie</div>
+
+      <div class="type-specimen specimen-paper">
+        <div class="type-meta">Anton · Display H1 · Uppercase</div>
+        <h1 class="text-ink">Titre Display</h1>
+      </div>
+
+      <div class="type-specimen specimen-paper">
+        <div class="type-meta">Oswald 700 · H2 · Teal</div>
+        <h2 class="text-teal">Titre de section</h2>
+      </div>
+
+      <div class="type-specimen specimen-paper">
+        <div class="type-meta">Oswald 600 · H3 · Orange</div>
+        <h3 class="text-orange">Sous-titre</h3>
+      </div>
+
+      <div class="type-specimen specimen-paper">
+        <div class="type-meta">Inter 400 · Corps</div>
+        <p class="text-ink">Le texte courant utilise Inter pour une lisibilité maximale. Qualité, nuance, étonnement — trois valeurs qui guident chaque décision typographique de ce système.</p>
+      </div>
+
+      <div class="type-specimen specimen-paper">
+        <div class="type-meta">Oswald 600 · Label UI</div>
+        <span class="retro-label text-teal">Label de champ</span>
+      </div>
+    </section>
+
+    <div class="retro-separator">❀</div>
+
+    <!-- ── CARTES ── -->
+    <section id="composants" class="showcase-section">
+      <div class="showcase-section-title">❧ Hiérarchie des cartes</div>
+      <div class="retro-grid cols-3">
+
+        <div class="retro-card">
+          <span class="retro-label text-teal card-label">N1 — Principale</span>
+          <p class="text-ink card-text-sm">Radius <code>24px 8px 24px 8px</code> · Diagonale ↘ forte. Page frame, modale, écran d'accueil.</p>
+        </div>
+
+        <div class="retro-card-secondary">
+          <span class="retro-label text-teal card-label">N2 — Secondaire</span>
+          <p class="text-ink card-text-sm">Radius <code>8px 24px 8px 24px</code> · Diagonale ↗ miroir. Grilles, sections.</p>
+        </div>
+
+        <div class="showcase-stack">
+          <div class="retro-card-tertiary">
+            <span class="retro-label text-teal card-label-xs">N3 — Tertiaire</span>
+            <p class="text-ink card-text-xs">Radius <code>12px 4px</code> · Mini-items.</p>
+          </div>
+          <div class="retro-card-tertiary">
+            <span class="retro-label text-teal card-label-xs">N3 — Tertiaire</span>
+            <p class="text-ink card-text-xs">Tags, sous-sections.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="retro-separator">⚘</div>
+
+    <!-- ── BOUTONS ── -->
+    <section class="showcase-section">
+      <div class="showcase-section-title">❧ Boutons</div>
+      <div class="showcase-row showcase-row-center">
+        <a href="#" class="retro-btn-pill">
+          <span class="label">Action principale</span>
+          <span class="icon">→</span>
+        </a>
+        <button class="retro-btn-secondary">Secondaire</button>
+        <button class="retro-btn-ghost">Ghost</button>
+        <button class="retro-btn-pill" disabled>
+          <span class="label">Désactivé</span>
+          <span class="icon">—</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="retro-separator">✾</div>
+
+    <!-- ── TAGS ── -->
+    <section class="showcase-section">
+      <div class="showcase-section-title">❧ Tags</div>
+      <div class="showcase-row">
+        <span class="retro-tag teal">Validé</span>
+        <span class="retro-tag orange">Erreur</span>
+        <span class="retro-tag jaune">Attention</span>
+      </div>
+    </section>
+
+    <!-- ── INPUTS ── -->
+    <section class="showcase-section">
+      <div class="showcase-section-title">❧ Formulaire</div>
+      <div class="showcase-input-wrap">
+        <label class="retro-label-field" for="demo-input">Nom du projet</label>
+        <input id="demo-input" class="retro-input" type="text" placeholder="Ex : Projet Horta…">
+      </div>
+    </section>
+
+    <div class="retro-separator">❁</div>
+
+    <!-- ── ALERTES ── -->
+    <section class="showcase-section">
+      <div class="showcase-section-title">❧ Alertes sémantiques</div>
+      <div class="showcase-stack">
+        <div class="retro-alert success">
+          <strong class="retro-label text-teal">Succès</strong>
+          <p class="text-ink">L'action a été réalisée avec succès. Teal = validation, structure, correct.</p>
+        </div>
+        <div class="retro-alert error">
+          <strong class="retro-label text-orange">Erreur</strong>
+          <p class="text-ink">Une erreur est survenue. Orange = erreur, action requise.</p>
+        </div>
+        <div class="retro-alert warning">
+          <strong class="retro-label text-ink">Avertissement</strong>
+          <p class="text-ink">Point d'attention. Jaune = nuance, bonus, information secondaire.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TABLEAU ── -->
+    <section class="showcase-section">
+      <div class="showcase-section-title">❧ Tableau</div>
+      <div class="showcase-table-wrap">
+        <table class="retro-table">
+          <thead>
+            <tr>
+              <th>Composant</th>
+              <th>Couleur dominante</th>
+              <th>Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Page frame</td><td>Orange (bordure) + Teal (inset)</td><td>Conteneur principal</td></tr>
+            <tr><td>Carte N1</td><td>Teal (bordure) + Orange (inset)</td><td>Modale, accueil</td></tr>
+            <tr><td>Bouton pill</td><td>Jaune + Orange + Teal</td><td>CTA principal</td></tr>
+            <tr><td>Alerte succès</td><td>Teal</td><td>Validation</td></tr>
+            <tr><td>Alerte erreur</td><td>Orange</td><td>Erreur, attention</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="retro-separator">❧</div>
+
+    <!-- Footer -->
+    <footer class="retro-footer">
+      <p class="retro-footer-ornament">❧</p>
+      <p class="retro-footer-credit">
+        Made by <a href="https://www.linkedin.com/in/antonin-bareau/" target="_blank" rel="noopener noreferrer" class="retro-footer-link">Antonin Bareau</a>
+      </p>
+      <p class="retro-footer-licence">
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer" class="retro-footer-link">Licence creative common : CC-by-nc-sa</a>
+      </p>
+    </footer>
+
+  </div><!-- /page-frame -->
+
+  <script>
+    const toggle = document.querySelector('.retro-nav-toggle');
+    const links  = document.querySelector('.retro-nav-links');
+    if (toggle && links) {
+      toggle.addEventListener('click', () => links.classList.toggle('open'));
+    }
+  </script>
+</body>
+</html>
